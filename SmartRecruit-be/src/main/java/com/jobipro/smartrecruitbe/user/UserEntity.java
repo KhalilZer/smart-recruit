@@ -1,6 +1,8 @@
 package com.jobipro.smartrecruitbe.user;
 
+import com.jobipro.smartrecruitbe.shared.validations.ValidBCryptPassword;
 import jakarta.persistence.*;
+import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -27,8 +29,9 @@ public class UserEntity {
     @Column(name = "full_name",nullable = false)
     private String fullName;
 
-    @Size(min = 2, max = 100)
-    @Column(nullable = false)
+    @Size(min = 2)
+    @NotBlank
+    @ValidBCryptPassword
     private String password;
 
 
